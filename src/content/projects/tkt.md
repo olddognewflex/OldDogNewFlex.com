@@ -5,7 +5,7 @@ kind: open-source
 status: building
 featured: true
 order: 2
-tech: ["Go", "CLI", "AI agents", "Skills"]
+tech: ["Python", "CLI", "AI agents", "Skills"]
 links:
   - label: "github.com/olddognewflex/tkt"
     url: "https://github.com/olddognewflex/tkt"
