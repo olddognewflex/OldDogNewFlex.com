@@ -6,7 +6,7 @@ status: building
 featured: true
 order: 1
 tech: ["AI agents", "Context engineering", "SDLC"]
-related: ["tkt", "tktban", "qi", "somehow"]
+related: ["tkt", "tktban", "qi", "sift", "somehow"]
 writingTags: ["responsible-ai", "context-engineering", "prompt-engineering"]
 ---
 
@@ -30,11 +30,11 @@ tools are what those gaps turned into.
                  AI-NATIVE
               SOFTWARE DEVELOPMENT
                        |
-          +------------+------------+
-          |            |            |
-         TKT         TKTBAN         QI
-          |            |            |
-          +------------+------------+
+        +---------+----+----+---------+
+        |         |         |         |
+       TKT      TKTBAN      QI       SIFT
+        |         |         |         |
+        +---------+----+----+---------+
                        |
                    SOMEHOW
                        |

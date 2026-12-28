@@ -9,7 +9,7 @@ tech: ["Python", "CLI", "AI agents", "Skills"]
 links:
   - label: "github.com/olddognewflex/tkt"
     url: "https://github.com/olddognewflex/tkt"
-related: ["tktban", "qi", "ai-native-software-development"]
+related: ["tktban", "qi", "sift", "ai-native-software-development"]
 writingTags: ["ai-agents", "context-engineering"]
 ---
 
