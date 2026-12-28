@@ -10,16 +10,14 @@ what's actually occupying my attention at the moment. It goes stale on purpose.
 
 ## Building
 
-**Qi** — a local-first AI workbench. The current centre of gravity.
+[**Qi**](/projects/qi) — a local-first AI workbench. The current centre of gravity.
 
-**TKT** and **TKTBAN** — task and context infrastructure for working with
+[**TKT**](/projects/tkt) and [**TKTBAN**](/projects/tktban) — task and context infrastructure for working with
 multiple AI coding agents, plus a terminal Kanban on top of it.
 
 **This site** — turning it from a blog into somewhere the work can actually live.
 
-## Learning
-
-<!-- TODO(raymond): replace with what you're actually learning right now. I'm
+<!-- TODO(raymond): Learning. Replace with what you're actually learning right now. I'm
      not going to guess on your behalf. -->
 
 ## Thinking about
@@ -33,12 +31,10 @@ working from the same backlog.
 
 ## Writing
 
-Short notes, mostly. The point of adding `/notes` was to stop losing the ideas
+Short notes, mostly. The point of adding [`/notes`](/notes) was to stop losing the ideas
 that don't want to be essays.
 
-## Life
-
-<!-- TODO(raymond): optional. Some personal context makes the site human — but
+<!-- TODO(raymond): Life. Optional. Some personal context makes the site human — but
      only put here what you actually want on the internet. -->
 
 ---

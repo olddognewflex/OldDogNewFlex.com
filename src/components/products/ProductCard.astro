@@ -1,43 +1,39 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
+
+interface Props {
+  product: {
+    slug: string;
+    title: string;
+    subtitle: string;
+    badges: string[];
+    status: string;
+    description: string;
+    ctaLabel: string;
+  };
+}
+
 const { product } = Astro.props;
-const href = `/products/${product.slug}`;
 ---
 
-<article class="rounded-2xl border border-surface1 bg-surface0 p-6 hover:border-mauve/40 transition">
-  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-    <div>
-      <h2 class="text-xl leading-tight text-text font-bold">
-        <a href={href} class="hover:underline decoration-teal/70 underline-offset-4">
-          {product.title}
-        </a>
-      </h2>
-
-      <p class="mt-2 text-sm text-subtext0">{product.subtitle}</p>
-
-      <div class="mt-4 flex flex-wrap gap-2">
-        {product.badges?.map((b: string) => (
-          <span class="rounded-full border border-surface2 bg-base px-3 py-1 text-xs text-subtext0">
-            {b}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <div class="shrink-0">
-      <span class="inline-flex items-center rounded-full border border-surface2 bg-base px-3 py-1 text-xs text-subtext0">
-        {product.status}
-      </span>
-    </div>
+<article class="wrap split-section">
+  <div class="byline">
+    <span>{product.status}</span>
+    <p>{product.badges.join(' · ')}</p>
   </div>
-
-  <p class="mt-4 text-sm text-subtext0">{product.description}</p>
-
-  <div class="mt-6">
-    <a
-      href={href}
-      class="inline-flex items-center justify-center rounded-xl border border-mauve/30 px-4 py-2 text-sm font-medium text-text hover:border-mauve/60 transition"
-    >
-      {product.ctaLabel ?? "Learn more"} <span class="ml-2 opacity-80">→</span>
+  <div>
+    <h2>{product.title}</h2>
+    <p class="lead">{product.subtitle}</p>
+    <p>{product.description}</p>
+    <a class="action" href={`/products/${product.slug}`}>
+      {product.ctaLabel} <ArrowUpRight size={19} aria-hidden="true" />
     </a>
   </div>
 </article>
+
+<style>
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  p { margin-top: 18px; max-width: 64ch; }
+  .byline p { margin-top: 8px; }
+  .action { margin-top: 26px; }
+</style>

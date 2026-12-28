@@ -26,17 +26,7 @@ export default defineConfig({
   ],
 
   markdown: {
-    shikiConfig: {
-      // The site ships four Catppuccin flavours, three dark and one light, so a
-      // single baked-in theme is always wrong somewhere. Emitting both as CSS
-      // variables lets `data-theme` pick at runtime — see global.css.
-      themes: {
-        light: "catppuccin-latte",
-        dark: "catppuccin-macchiato",
-      },
-      defaultColor: false,
-      wrap: true,
-    },
+    shikiConfig: { theme: "github-dark-default", wrap: false },
   },
   vite: {
     plugins: [tailwindcss()],

@@ -10,12 +10,12 @@ export const SITE_CONFIG = {
 } as const;
 
 export const THEME_COLORS = {
-  primary: 'var(--color-blue)',
-  secondary: 'var(--color-mauve)',
-  accent: 'var(--color-flamingo)',
-  background: 'var(--color-base)',
-  text: 'var(--color-text)',
-  surface: 'var(--color-surface0)'
+  primary: 'var(--accent)',
+  secondary: 'var(--muted)',
+  accent: 'var(--accent)',
+  background: 'var(--paper)',
+  text: 'var(--ink)',
+  surface: 'var(--focus-surface)'
 } as const;
 
 export const BREAKPOINTS = {
@@ -44,4 +44,4 @@ export const SOCIAL_LINKS = {
     url: "https://x.com/OldDogNewFlex",
     label: "Follow Old Dog, New Flex on X (Twitter)"
   }
-} as const; 
+} as const;

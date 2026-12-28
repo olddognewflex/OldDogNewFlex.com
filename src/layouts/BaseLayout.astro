@@ -1,101 +1,26 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
-import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../constants';
+import type { BaseLayoutProps } from '../types';
+import '../styles/global.css';
 
-import "../styles/global.css";
-import "../styles/layout.css";
+type Props = BaseLayoutProps;
 
-// src/layouts/BaseLayout.astro
-export interface Props {
-  title: string;
-  description?: string;
-  canonicalURL?: string;
-  heroImage?: string;
-  heroAlt?: string;
-  heroTagline?: string;
-  heroAlign?: 'left' | 'right';
-  article?: boolean;
-  publishedDate?: Date;
-  updatedDate?: Date;
-  author?: string;
-  tags?: string[];
-}
-
-const { 
-	title,
-	description = "Proving it's never too late to refactor your comfort zone",
-	canonicalURL,
-	heroImage, 
-	heroAlt = "An elderly man with a long white beard and flowing hair, wearing bright, retro-futuristic clothes including an orange and pink jacket, neon sunglasses, and large headphones",
-	heroTagline,
-	heroAlign = 'left',
-	article = false,
-	publishedDate,
-	updatedDate,
-	author,
-	tags = []
-} = Astro.props;
+const { description = SITE_CONFIG.description, heroImage, ...metadata } = Astro.props;
 ---
 
-<!DOCTYPE html>
-<html data-theme="macchiato" lang="en">
-	<head>
-		<script is:inline>
-			(function () {
-				try {
-					const saved = localStorage.getItem('theme');
-					const valid = ['latte', 'frappe', 'macchiato', 'mocha'];
-					if (saved && valid.includes(saved)) {
-						document.documentElement.setAttribute('data-theme', saved);
-					}
-				} catch (_) {}
-			})();
-		</script>
-		<BaseHead 
-			title={title} 
-			description={description} 
-			canonicalURL={canonicalURL}
-			article={article}
-			publishedDate={publishedDate}
-			updatedDate={updatedDate}
-			author={author}
-			tags={tags}
-		/>
-	</head>
+<!doctype html>
+<html lang="en" class="overdrive" id="top">
+  <head>
+    <BaseHead {...metadata} description={description} image={heroImage} />
+  </head>
   <body>
-		<Header />
-		{heroImage && 
-		<PageHero heroImage={heroImage} heroAlt={heroAlt} tagline={heroTagline} align={heroAlign} />
-		}
-    <main id="main-content" class="flex-1 justify-center">
+    <Header />
+    <main id="main-content">
       <slot />
     </main>
-
-    <footer class="footer">
-      <div class="footer-content">
-        <div class="text-center">
-					<img src='/images/old-dog-new-flex-logo.svg' alt="Old Dog, New Flex Logo" class="footer-logo"/>
-          <p class="footer-tagline">Built slowly. On purpose.</p>
-
-          <!-- Secondary destinations, demoted from the primary nav so the
-               personal site stays five items wide. -->
-          <nav class="footer-links" aria-label="Secondary">
-            <a href="/start-here">Start Here</a>
-            <a href="/writing">Writing</a>
-            <a href="/notes">Notes</a>
-            <a href="/projects">Projects</a>
-            <a href="/products">Products</a>
-            <a href="/contact">Contact</a>
-            <a href="/rss.xml">RSS</a>
-          </nav>
-          <p class="footer-copyright">© {new Date().getFullYear()} Old Dog, New Flex. Built with Astro and TypeScript.</p>
-        </div>
-      </div>
-    </footer>
-		<img src='/images/old-dog-new-flex-logo.svg' alt="Old Dog, New Flex Logo" class="logo-absolute hidden md:block"/>
-		
-
-		</body>
+    <Footer />
+  </body>
 </html>
-

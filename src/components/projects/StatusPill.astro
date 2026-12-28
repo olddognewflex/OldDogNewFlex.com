@@ -1,26 +1,24 @@
 ---
-import type { ProjectStatus } from '../../lib/projects';
-import { STATUS_LABELS } from '../../lib/projects';
+import { STATUS_LABELS, type ProjectStatus } from '../../lib/projects';
 
-export interface Props {
-  status: ProjectStatus;
-  class?: string;
-}
+interface Props { status: ProjectStatus }
 
-const { status, class: className = '' } = Astro.props;
-
-// Active work reads warm, finished work reads calm, stalled work recedes.
-const statusClasses: Record<ProjectStatus, string> = {
-  building: 'border-peach/60 text-peach',
-  exploring: 'border-sky/60 text-sky',
-  shipped: 'border-teal/60 text-teal',
-  paused: 'border-overlay1 text-overlay2',
-  archived: 'border-surface2 text-overlay1',
-};
+const { status } = Astro.props;
 ---
 
-<span
-  class={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide ${statusClasses[status]} ${className}`}
->
-  {STATUS_LABELS[status]}
-</span>
+<span class={status}>{STATUS_LABELS[status]}</span>
+
+<style>
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .95rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  span::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .building, .exploring { color: var(--accent); }
+  .shipped { color: var(--ink); }
+  .paused::before, .archived::before { border: 1px solid currentColor; background: transparent; }
+</style>

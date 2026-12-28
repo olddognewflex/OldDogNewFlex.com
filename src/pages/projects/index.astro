@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Container from '../../components/ui/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import ProjectRow from '../../components/projects/ProjectRow.astro';
 import { getProjectsByKind } from '../../lib/projects';
 
@@ -11,38 +12,25 @@ const groups = await getProjectsByKind();
   title="Projects | Old Dog, New Flex"
   description="Things I've built, am building, and occasionally wonder why I thought were a good idea."
 >
-  <section class="pt-16 pb-10">
-    <Container size="md">
-      <h1 class="text-4xl md:text-5xl font-bold text-blue mb-4">Projects</h1>
-      <p class="text-xl text-text">
-        Things I've built, am building, and occasionally wonder why I thought were
-        a good idea. Not a portfolio — a workbench. Some of this is finished. Most
-        of it isn't.
-      </p>
-    </Container>
-  </section>
+  <PageHero title="Projects" illustration="computer">
+    <p>Things I've built, am building, and occasionally wonder why I thought were
+      a good idea. Not a portfolio — a workbench. Some of this is finished. Most of it isn't.</p>
+  </PageHero>
 
-  {groups.map((group) => (
-    <section class="py-10 border-t border-surface1">
-      <Container size="md">
-        <h2 class="text-sm font-bold uppercase tracking-wide text-subtext0 mb-6">
-          {group.label}
-        </h2>
-        <div>
-          {group.projects.map((project) => (
-            <ProjectRow project={project} />
-          ))}
-        </div>
-      </Container>
+  <nav class="band" aria-label="Jump to a project group">
+    <div class="wrap">
+      {groups.map(({ kind, label }) => (
+        <a href={`#${kind}`}>{label} <ArrowDown size={18} aria-hidden="true" /></a>
+      ))}
+      <a href="/products">Shop tools <ArrowUpRight size={19} aria-hidden="true" /></a>
+    </div>
+  </nav>
+  {groups.map(({ kind, label, projects }) => (
+    <section class="wrap split-section" id={kind}>
+      <h2 class="display">{label}</h2>
+      <div>
+        {projects.map((project) => <ProjectRow {project} />)}
+      </div>
     </section>
   ))}
-
-  <section class="py-12 border-t border-surface1">
-    <Container size="md">
-      <p class="text-subtext0">
-        Some of this work is packaged and for sale — that lives on
-        <a href="/products" class="text-mauve hover:text-blue transition-colors">Products</a>.
-      </p>
-    </Container>
-  </section>
 </BaseLayout>

@@ -1,0 +1,16 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+
+interface Props { href: string; title: string; summary: string; label?: string }
+
+const { href, title, summary, label } = Astro.props;
+---
+
+<a class="entry-row" {href}>
+  <div>
+    {label && <div class="byline"><span>{label}</span></div>}
+    <h3>{title}</h3>
+    <p>{summary}</p>
+  </div>
+  <ArrowUpRight size={28} aria-hidden="true" />
+</a>

@@ -4,12 +4,12 @@
   "description": "Proving it's never too late to refactor your comfort zone",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1e1e2e",
-  "theme_color": "#1e1e2e",
+  "background_color": "#141413",
+  "theme_color": "#141413",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/overdrive.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
@@ -18,4 +18,4 @@
   "categories": ["technology", "education", "blog"],
   "lang": "en",
   "dir": "ltr"
-} 
+}

@@ -1,144 +1,102 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/ui/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import ReadingLink from '../components/writing/ReadingLink.astro';
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 ---
 
-<BaseLayout 
-  title="Start Here | Old Dog, New Flex" 
+<BaseLayout
+  title="Start Here | Old Dog, New Flex"
   description={`If you're new here, welcome. Old Dog, New Flex exists because I reached a point in my career where I stopped asking "What's next?" and started asking "What lasts?"`}
-  heroImage="/images/old-dog-drawing-map.webp" 
-  heroAlt="An elderly man with a long white beard and flowing hair, wearing bright, retro-futuristic clothes including an orange and pink jacket, neon sunglasses, large headphones sitting at a table in a coffee shop with a couple other people drawing a map on a piece of notebook paper."
-  heroTagline="Pick a first post based on what actually brought you here">
+>
+  <PageHero title="Start here" illustration="map">
+    <p>You've already seen what this site is about. This page skips the intro and gets you to
+      the right first post — based on what actually brought you here.</p>
+  </PageHero>
+  <nav class="band" aria-label="Pick your path">
+    <div class="wrap">
+      <a href="#ai">Working with AI <ArrowDown size={18} aria-hidden="true" /></a>
+      <a href="#career">Career <ArrowDown size={18} aria-hidden="true" /></a>
+      <a href="#site">This site <ArrowDown size={18} aria-hidden="true" /></a>
+    </div>
+  </nav>
 
-  <!-- One-paragraph orientation -->
-  <section class="pt-16 pb-10">
-    <Container size="sm">
-      <h1 class="text-4xl font-bold text-blue mb-6">Start Here</h1>
-      <p class="text-xl">
-        You've already seen what this site is about. This page skips the intro and gets you to
-        the right first post — based on what actually brought you here.
-      </p>
-    </Container>
+  <section class="wrap split-section" id="ai">
+    <div class="path">
+      <h2>If AI is changing how you work — and you're not sure whether to trust it</h2>
+      <p>These are for engineers who use AI tools daily but feel something off about how they're being used. Not AI skepticism — AI judgment.</p>
+    </div>
+    <div>
+      <ReadingLink
+        href="/learn/ai-is-fast-production-is-fragile"
+        title="AI Is Fast, Production Is Fragile"
+        summary="Why speed without oversight creates the exact kind of debt that experience was supposed to prevent."
+      />
+      <ReadingLink
+        href="/learn/responsible-ai-adult-pov"
+        title="What It Means to Be a Responsible AI Adult"
+        summary="The framework I use for deciding when AI earns autonomy in my workflow — and when it doesn't."
+      />
+    </div>
   </section>
 
-  <!-- Self-select reading paths -->
-  <section class="py-10 border-t border-surface1">
-    <Container size="md">
-      <h2 class="text-2xl font-bold mb-8 text-subtext0 uppercase tracking-wide text-sm">Pick your path</h2>
-
-      <!-- Path 1 -->
-      <div class="mb-12">
-        <h3 class="text-xl font-bold text-blue mb-2">
-          If AI is changing how you work — and you're not sure whether to trust it
-        </h3>
-        <p class="text-subtext0 mb-5">
-          These are for engineers who use AI tools daily but feel something off about how they're being used.
-          Not AI skepticism — AI judgment.
-        </p>
-        <div class="space-y-4">
-          <a href="/learn/ai-is-fast-production-is-fragile" class="block p-5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 transition-colors group">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-semibold text-text group-hover:text-blue transition-colors">AI Is Fast, Production Is Fragile</p>
-                <p class="text-sm text-subtext0 mt-1">Why speed without oversight creates the exact kind of debt that experience was supposed to prevent.</p>
-              </div>
-              <span class="text-subtext0 group-hover:text-blue transition-colors shrink-0 mt-1">→</span>
-            </div>
-          </a>
-          <a href="/learn/responsible-ai-adult-pov" class="block p-5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 transition-colors group">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-semibold text-text group-hover:text-blue transition-colors">What It Means to Be a Responsible AI Adult</p>
-                <p class="text-sm text-subtext0 mt-1">The framework I use for deciding when AI earns autonomy in my workflow — and when it doesn't.</p>
-              </div>
-              <span class="text-subtext0 group-hover:text-blue transition-colors shrink-0 mt-1">→</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Path 2 -->
-      <div class="mb-12 pt-10 border-t border-surface1">
-        <h3 class="text-xl font-bold text-blue mb-2">
-          If you've been at this for a while and something isn't working anymore
-        </h3>
-        <p class="text-subtext0 mb-5">
-          These are for experienced engineers who feel the gap between what they know and how they work.
-          Burnout, identity shifts, figuring out where experience fits in the current moment.
-        </p>
-        <div class="space-y-4">
-          <a href="/journey/burnout-wasnt-the-end" class="block p-5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 transition-colors group">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-semibold text-text group-hover:text-blue transition-colors">Burnout Wasn't the End — It's Where My New Flex Began</p>
-                <p class="text-sm text-subtext0 mt-1">The post that started all of this. What I learned by actually stopping, and why I came back differently.</p>
-              </div>
-              <span class="text-subtext0 group-hover:text-blue transition-colors shrink-0 mt-1">→</span>
-            </div>
-          </a>
-          <a href="/journey/stop-coding-start-supervising" class="block p-5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 transition-colors group">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-semibold text-text group-hover:text-blue transition-colors">Stop Coding, Start Supervising</p>
-                <p class="text-sm text-subtext0 mt-1">On making the shift from doing everything yourself to knowing what's worth directing — and what isn't.</p>
-              </div>
-              <span class="text-subtext0 group-hover:text-blue transition-colors shrink-0 mt-1">→</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Path 3 -->
-      <div class="mb-10 pt-10 border-t border-surface1">
-        <h3 class="text-xl font-bold text-blue mb-2">
-          If you're not sure what this site is or whether it's for you
-        </h3>
-        <p class="text-subtext0 mb-5">
-          These explain the thinking behind why this exists and what "learning" means in this context.
-          Start here if you want to know what you're signing up for before diving in.
-        </p>
-        <div class="space-y-4">
-          <a href="/learn/why-old-dog-new-flex-exists" class="block p-5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 transition-colors group">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-semibold text-text group-hover:text-blue transition-colors">Why Old Dog, New Flex Exists</p>
-                <p class="text-sm text-subtext0 mt-1">The honest origin story. Not a brand exercise — a career reckoning that turned into a writing habit.</p>
-              </div>
-              <span class="text-subtext0 group-hover:text-blue transition-colors shrink-0 mt-1">→</span>
-            </div>
-          </a>
-          <a href="/learn/what-i-mean-by-learning-and-what-i-dont" class="block p-5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 transition-colors group">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-semibold text-text group-hover:text-blue transition-colors">What I Mean by Learning — and What I Don't</p>
-                <p class="text-sm text-subtext0 mt-1">How I distinguish chasing novelty from actually building understanding. The filter I use before writing anything.</p>
-              </div>
-              <span class="text-subtext0 group-hover:text-blue transition-colors shrink-0 mt-1">→</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </Container>
+  <section class="wrap split-section" id="career">
+    <div class="path">
+      <h2>If you've been at this for a while and something isn't working anymore</h2>
+      <p>These are for experienced engineers who feel the gap between what they know and how they work. Burnout, identity shifts, figuring out where experience fits in the current moment.</p>
+    </div>
+    <div>
+      <ReadingLink
+        href="/journey/burnout-wasnt-the-end"
+        title="Burnout Wasn't the End — It's Where My New Flex Began"
+        summary="The post that started all of this. What I learned by actually stopping, and why I came back differently."
+      />
+      <ReadingLink
+        href="/journey/stop-coding-start-supervising"
+        title="Stop Coding, Start Supervising"
+        summary="On making the shift from doing everything yourself to knowing what's worth directing — and what isn't."
+      />
+    </div>
   </section>
 
-  <!-- Lightweight closing CTA -->
-  <section class="py-14 border-t border-surface1">
-    <Container size="sm">
-      <p class="text-xl mb-6">
-        Not sure which path is yours? Start anywhere. The writing is self-contained —
-        you don't need to read in order.
-      </p>
-      <div class="flex flex-wrap gap-4">
-        <a href="/learn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 text-text transition-colors">
-          Browse Learn →
-        </a>
-        <a href="/journey" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 text-text transition-colors">
-          Browse Journey →
-        </a>
-        <a href="/about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 text-text transition-colors">
-          About this site →
-        </a>
+  <section class="wrap split-section" id="site">
+    <div class="path">
+      <h2>If you're not sure what this site is or whether it's for you</h2>
+      <p>These explain the thinking behind why this exists and what "learning" means in this context. Start here if you want to know what you're signing up for before diving in.</p>
+    </div>
+    <div>
+      <ReadingLink
+        href="/learn/why-old-dog-new-flex-exists"
+        title="Why Old Dog, New Flex Exists"
+        summary="The honest origin story. Not a brand exercise — a career reckoning that turned into a writing habit."
+      />
+      <ReadingLink
+        href="/learn/what-i-mean-by-learning-and-what-i-dont"
+        title="What I Mean by Learning — and What I Don't"
+        summary="How I distinguish chasing novelty from actually building understanding. The filter I use before writing anything."
+      />
+    </div>
+  </section>
+
+  <section class="wrap split-section">
+    <h2 class="display">More to read</h2>
+    <div>
+      <p class="lead">Not sure which path is yours? Start anywhere. The writing is self-contained —
+        you don't need to read in order.</p>
+      <div class="link-group">
+        <a class="text-link" href="/learn">Browse Learn <ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a class="text-link" href="/journey">Browse Journey <ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a class="text-link" href="/about">About this site <ArrowUpRight size={18} aria-hidden="true" /></a>
       </div>
-    </Container>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  h2:not(.display) { font-size: clamp(1.65rem, 2.3vw, 2.2rem); }
+  .path p { margin-top: 18px; color: var(--muted); }
+  .link-group { margin-top: 20px; }
+  @media (min-width: 801px) {
+    .split-section { grid-template-columns: 35% minmax(0, 1fr); gap: 8%; }
+  }
+</style>
