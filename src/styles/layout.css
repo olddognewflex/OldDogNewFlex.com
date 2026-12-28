@@ -1,85 +1,66 @@
-/* Layout-specific styles */
-
-main {
-  width: 100%;
-  margin: 0 auto;
-}
-
-/* Reading column: constrains prose to a comfortable line length.
-   Measured in `ch` so the column tracks the font rather than the viewport —
-   the old `70%` rule gave a 537px column inside a narrow container and a
-   900px+ one inside a wide page. */
-.prose {
-  width: 100%;
-  max-width: 68ch;
-  margin: auto;
-  padding: 1em;
-  color: var(--color-text);
-}
-
-.tagline {
-  color: var(--color-blue);
-}
-
-/* Footer styles */
-.footer {
-  background-color: var(--color-base);
-  color: var(--color-blue);
-  padding: 3rem 0;
-}
-
-.footer-content {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.footer-logo {
-  margin: 0 auto;
-}
-
-.footer-tagline {
-  color: var(--color-blue);
-  font-size: 1.125rem;
-  margin-bottom: 1rem;
-}
-
-.footer-copyright {
-  color: var(--color-text);
-  font-size: 0.875rem;
-}
-
-/* Logo positioning */
-.logo-absolute {
+.masthead { border-bottom: 1px solid var(--line); }
+.skip {
   position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
-  z-index: 60;
+  top: .5rem;
+  left: .5rem;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  transform: translateY(-150%);
 }
-
-@media (min-width: 768px) {
-  .logo-absolute {
-    position: fixed;
-    width: 16.25rem;
-  }
-}
-
-/* Footer secondary navigation — the demoted primary-nav destinations. */
-.footer-links {
+.skip:focus { transform: none; }
+.masthead, .site-links, .brand, .contact, .site-links a, .elsewhere, .colophon {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.25rem;
-  margin: 1.25rem 0 0.5rem;
+  align-items: center;
 }
-
-.footer-links a {
-  color: var(--color-subtext0);
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: color 150ms ease;
+.masthead, .elsewhere, .colophon { justify-content: space-between; }
+.masthead { min-height: 90px; gap: 16px; }
+.brand { gap: 12px; font: 400 2rem/1.3 var(--display); min-height: 44px; }
+.slashes {
+  display: block;
+  height: 27px;
+  width: 6px;
+  margin-inline: 12px;
+  transform: skew(-22deg);
+  background: var(--accent);
+  box-shadow: -10px 0 var(--accent), 10px 0 var(--accent);
 }
+.site-links, .contact { font-size: .975rem; font-weight: 650; }
+.site-links { gap: clamp(12px, 2.25vw, 34px); }
+.site-links a, .contact { min-height: 44px; min-width: 44px; justify-content: center; gap: 8px; }
+.site-links a:hover, .site-links [aria-current], .brand:hover { color: var(--accent); }
+.site-links a:hover { text-decoration: underline; }
+.site-links [aria-current] { text-decoration: underline 2px; }
+.site-links [aria-current]:hover { color: var(--ink); }
+.contact { padding: 7px 20px; border: 1px solid #817e77; border-radius: 100px; }
+.contact.compact { display: none; }
+.contact:hover, .contact[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.contact[aria-current]:hover { background: var(--accent); border-color: var(--accent); }
 
-.footer-links a:hover {
-  color: var(--color-blue);
+.site-footer { margin-top: 64px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.elsewhere, .colophon { border-top: 1px solid var(--line); padding: 20px 0; }
+.elsewhere strong { font-size: 1.25rem; letter-spacing: -.04em; }
+.colophon { color: var(--muted); padding-block: 12px; font-size: .9375rem; gap: 10px 24px; flex-wrap: wrap; }
+.colophon p { text-wrap: balance; }
+.colophon .site-links { flex-wrap: wrap; font-size: inherit; gap: 8px clamp(14px, 2vw, 30px); }
+@media (max-width: 1000px) {
+  .masthead nav { gap: 16px; }
+  .colophon { flex-direction: column-reverse; text-align: center; }
+  .colophon .site-links { justify-content: center; }
+}
+@media (max-width: 800px) {
+  .masthead { flex-wrap: wrap; gap: 4px; padding: 14px 0 4px; }
+  .masthead nav, .elsewhere nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .contact.wide { display: none; }
+  .contact.compact { display: flex; }
+  .masthead nav { font-size: .9375rem; }
+  .contact { padding-inline: 13px; font-size: .9375rem; }
+  .elsewhere { flex-direction: column; gap: 10px; }
+  .site-footer { margin-top: 42px; }
+}
+@media (max-width: 380px) {
+  .masthead nav, .elsewhere nav { font-size: .875rem; }
+  .contact { padding-inline: 10px; }
+  .contact svg { display: none; }
 }

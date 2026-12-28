@@ -23,20 +23,24 @@ export default defineConfig({
     mdx(),
     react(), // Only for interactive components
     sitemap(),
+    {
+      name: "homepage-previews",
+      hooks: {
+        "astro:config:setup": ({ command, injectRoute }) => {
+          // Keep the preview pages and their artwork out of normal deployments.
+          if (command === "dev" || process.env.ODNF_PREVIEWS === "1") {
+            injectRoute({
+              pattern: "/designs/[concept]",
+              entrypoint: "./src/designs/Home.astro",
+            });
+          }
+        },
+      },
+    },
   ],
 
   markdown: {
-    shikiConfig: {
-      // The site ships four Catppuccin flavours, three dark and one light, so a
-      // single baked-in theme is always wrong somewhere. Emitting both as CSS
-      // variables lets `data-theme` pick at runtime — see global.css.
-      themes: {
-        light: "catppuccin-latte",
-        dark: "catppuccin-macchiato",
-      },
-      defaultColor: false,
-      wrap: true,
-    },
+    shikiConfig: { theme: "github-dark-default", wrap: false },
   },
   vite: {
     plugins: [tailwindcss()],

@@ -1,25 +1,61 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import type { MarkdownHeading } from 'astro';
+import { ArrowLeft, Clock } from '@lucide/astro';
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Comments from '../components/blog/Comments';
+import Contents from '../components/writing/Contents.astro';
+import { COLLECTION_LABELS, getReadingTime, type BlogPost } from '../lib/blog';
 
-type Props = CollectionEntry<'learn'|'share'|'journey'>['data'] & {
-	post: CollectionEntry<'learn'|'share'|'journey'>;
-};
+interface Props { post: BlogPost; headings: MarkdownHeading[] }
 
-const { title, summary, publishedDate, updatedDate, heroImage, tags = [], post } = Astro.props;
-const author = 'Old Dog New Flex';
+const { post, headings } = Astro.props;
+const { title, summary, publishedDate, updatedDate, heroImage, tags = [] } = post.data;
 ---
 
-<BaseLayout 
-	title={`${title} | Old Dog, New Flex`}
-	description={summary}
-	article={true}
-	publishedDate={publishedDate}
-	updatedDate={updatedDate}
-	author={author}
-	tags={tags}
-	heroImage={heroImage}
-	heroAlt={title}
+<BaseLayout
+  title={`${title} | Old Dog, New Flex`}
+  description={summary}
+  article
+  {publishedDate}
+  {updatedDate}
+  {tags}
+  {heroImage}
 >
-	<slot />
+  <article class="reader">
+    <div class="reader-top">
+      <a class="back" href={`/${post.collection}`}>
+        <ArrowLeft size={18} aria-hidden="true" /> Back to {COLLECTION_LABELS[post.collection]}
+      </a>
+      <div class="reading-meta">
+        <FormattedDate date={publishedDate} />
+        {post.body && <span><Clock size={16} aria-hidden="true" /> {getReadingTime(post.body)}</span>}
+      </div>
+    </div>
+    <div class="reading-grid">
+      <div class="sidebar">
+        {heroImage && <img class="cover" src={heroImage} alt="" width="300" height="200" />}
+        <Contents {headings} />
+      </div>
+      <div>
+        <div class="prose">
+          {!headings.some(({ depth }) => depth === 1) && <h1>{title}</h1>}
+          <slot />
+        </div>
+        {tags.length > 0 && (
+          <div class="tag-list">{tags.map((tag) => <span>#{tag}</span>)}</div>
+        )}
+        <section class="related discussion">
+          <h2 class="display">Comments</h2>
+          <Comments client:load />
+        </section>
+      </div>
+    </div>
+  </article>
 </BaseLayout>
+
+<style>
+  .discussion { min-height: 440px; }
+  .cover { display: block; width: 100%; height: auto; margin-bottom: 28px; filter: grayscale(1) sepia(.5); }
+  @media (max-width: 1000px) { .sidebar { display: none; } }
+</style>

@@ -1,0 +1,21 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { COLLECTION_LABELS, type BlogCategory } from '../../lib/blog';
+
+interface Props { categories: BlogCategory[] }
+
+const { categories } = Astro.props;
+const current = Astro.url.pathname.split('/')[1];
+const links = ['writing', ...categories, 'notes'];
+---
+
+<nav class="band" aria-label="Browse writing">
+  <div class="wrap">
+    {links.map((category) => (
+      <a href={`/${category}`} aria-current={current === category ? 'page' : undefined}>
+        {category === 'writing' ? <span>All<span class="long-label"> writing</span></span> : COLLECTION_LABELS[category]}
+      </a>
+    ))}
+    <a href="/start-here">Start here <ArrowUpRight size={19} aria-hidden="true" /></a>
+  </div>
+</nav>

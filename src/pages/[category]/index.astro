@@ -1,83 +1,60 @@
 ---
-// src/pages/[category]/index.astro
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Container from '../../components/ui/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import WritingNav from '../../components/writing/WritingNav.astro';
 import WritingRow from '../../components/writing/WritingRow.astro';
-import { BLOG_CATEGORIES, COLLECTION_LABELS, getAllPosts, getPostUrl } from '../../lib/blog';
+import { BLOG_CATEGORIES, getAllPosts, getPopulatedCategories, getPostUrl, type BlogCategory } from '../../lib/blog';
 
-export async function getStaticPaths() {
-  return BLOG_CATEGORIES.map((category) => ({ params: { category } }));
+export function getStaticPaths() {
+  return BLOG_CATEGORIES.map((category) => ({ params: { category }, props: { category } }));
 }
 
-const { category } = Astro.params;
-const posts = await getAllPosts(category as (typeof BLOG_CATEGORIES)[number]);
+interface Props { category: BlogCategory }
 
+const { category }: Props = Astro.props;
+const [posts, categories] = await Promise.all([getAllPosts(category), getPopulatedCategories()]);
 const categoryInfo = {
   learn: {
     title: 'Learn',
-    tagline: 'Things I have figured out',
-    heroImage: '/images/old-dog-teaching.webp',
-    heroAlt: 'An elderly man with a long white beard and flowing hair, wearing bright, retro-futuristic clothes including an orange and pink jacket, neon sunglasses, and large headphones, standing at a podium',
+    illustration: 'books',
     description: 'Mental models, patterns, and tradeoffs — what is actually changing in tech and what is not, based on lived experience rather than launch blogs.',
   },
   share: {
     title: 'Share',
-    tagline: 'Things I am building',
-    heroImage: '/images/old-dog-sharing.webp',
-    heroAlt: 'An elderly man with a long white beard and flowing hair, wearing bright, retro-futuristic clothes including an orange and pink jacket, neon sunglasses, and large headphones, talking to a group of people showing them something on a tablet',
+    illustration: 'computer',
     description: 'Tools, workflows, and architectural decisions — what I am building and why I chose X over Y. Unfinished work is allowed.',
   },
   journey: {
     title: 'Journey',
-    tagline: 'Things I am still thinking about',
-    heroImage: '/images/old-dog-hiking.webp',
-    heroAlt: 'An elderly man with a long white beard and flowing hair, wearing bright, retro-futuristic clothes including an orange and pink jacket, neon sunglasses, and large headphones, hiking up a mountain trail with a scenic view',
+    illustration: 'pack',
     description: 'Career longevity, burnout and recovery, and staying relevant without chasing. The human side of doing this for a long time.',
   },
-};
+} as const;
 
-const info = categoryInfo[category as keyof typeof categoryInfo];
+const info = categoryInfo[category];
 ---
 
-<BaseLayout
-  title={`${info.title} | Old Dog, New Flex`}
-  description={info.description}
-  heroImage={info.heroImage}
-  heroAlt={info.heroAlt}
-  heroTagline={info.tagline}
->
-  <section class="pt-16 pb-10">
-    <Container size="md">
-      <h1 class="text-4xl md:text-5xl font-bold text-blue mb-4">{info.title}</h1>
-      <p class="text-xl text-text">{info.description}</p>
-    </Container>
-  </section>
-
-  <section class="py-10 border-t border-surface1">
-    <Container size="md">
-      {posts.length > 0 ? (
-        <div>
-          {posts.map((post) => (
-            <WritingRow
-              url={getPostUrl(post)}
-              title={post.data.title}
-              date={post.data.publishedDate}
-              label={COLLECTION_LABELS[post.collection] ?? post.collection}
-              summary={post.data.summary}
-            />
-          ))}
-        </div>
-      ) : (
-        <div class="py-6">
-          <h2 class="text-xl font-bold mb-2">Nothing here yet</h2>
-          <p class="text-subtext0">
-            This lens exists, it just has not earned a post yet. In the meantime there
-            is <a href="/writing" class="text-mauve hover:text-blue transition-colors">everything else</a>,
-            or the <a href="/projects" class="text-mauve hover:text-blue transition-colors">projects</a>
-            the writing usually comes out of.
-          </p>
-        </div>
-      )}
-    </Container>
+<BaseLayout title={`${info.title} | Old Dog, New Flex`} description={info.description}>
+  <PageHero title={info.title} illustration={info.illustration}>
+    <p>{info.description}</p>
+  </PageHero>
+  <WritingNav categories={categories} />
+  <section class="wrap archive" aria-label={info.title}>
+    {posts.map((post) => (
+      <WritingRow
+        url={getPostUrl(post)}
+        title={post.data.title}
+        date={post.data.publishedDate}
+        label={info.title}
+        summary={post.data.summary}
+      />
+    ))}
+    {!posts.length && (
+      <div class="prose">
+        <h2>Nothing here yet</h2>
+        <p>This lens exists, it just has not earned a post yet. In the meantime there
+          is <a href="/writing">everything else</a>, or the <a href="/projects">projects</a> the writing usually comes out of.</p>
+      </div>
+    )}
   </section>
 </BaseLayout>

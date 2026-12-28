@@ -1,0 +1,28 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import { SOCIAL_LINKS } from '../constants';
+---
+
+<footer class="site-footer wrap">
+  <div class="elsewhere">
+    <strong>Old Dog, New Flex</strong>
+    <nav class="site-links" aria-label="Elsewhere">
+      <a href="https://github.com/olddognewflex">GitHub</a>
+      <a href={SOCIAL_LINKS.mastodon.url}>Mastodon</a>
+      <a href={SOCIAL_LINKS.twitter.url}>X</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/contact">Email</a>
+    </nav>
+  </div>
+  <slot>
+    <div class="colophon">
+      <p>© {new Date().getFullYear()} Old Dog, New Flex. Built slowly. On purpose.</p>
+      <nav class="site-links" aria-label="More pages">
+        <a href="/start-here">Start here</a>
+        <a href="/notes">Notes</a>
+        <a href="/products">Products</a>
+        <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+      </nav>
+    </div>
+  </slot>
+</footer>

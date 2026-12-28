@@ -1,0 +1,58 @@
+---
+interface Props {
+  name: 'dog' | 'folder' | 'page' | 'disk' | 'pencil' | 'terminal';
+  size?: number;
+}
+const { name, size = 32 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill="#281943" shape-rendering="crispEdges" aria-hidden="true">
+  {name === 'dog' && (
+    <>
+      <path d="M7 2h10v1h4v2h2v4h1v7h-2v1h-3v3h-2v1h-3v2h-4v-2H7v-1H5v-3H2v-1H0V9h1V5h2V3h4z"/>
+      <path fill="#ffb956" d="M7 4h10v1h2v3h-1v8h-1v2H7v-2H6V8H5V5h2z"/>
+      <path fill="#ce773d" d="M3 6h2v4H4v5H2v-5h1zm16 0h2v4h1v5h-2v-5h-1z"/>
+      <path fill="#fff2cd" d="M11 4h2v6h1v3h2v2h1v3h-2v1H9v-1H7v-3h1v-2h2v-3h1z"/>
+      <path d="M7 10h2v3H7zm8 0h2v3h-2zm-5 4h4v2h-1v1h2v2h-1v2h-4v-2H9v-2h2v-1h-1z"/>
+      <path fill="#ff827d" d="M11 18h2v3h-2z"/>
+    </>
+  )}
+  {name === 'folder' && (
+    <>
+      <path d="M1 4h9v1h2v2h10v2h1v11h-2v1H2v-1H1z"/>
+      <path fill="#ef9351" d="M3 6h6v1h2v2h10v2H3z"/>
+      <path fill="#ffcf70" d="M3 11h18v8H3z"/>
+      <path fill="#fff1bc" d="M3 11h18v2H3z"/>
+    </>
+  )}
+  {name === 'page' && (
+    <>
+      <path d="M4 2h11v2h2v2h2v2h2v14H4z"/>
+      <path fill="#fffef6" d="M6 4h7v6h6v10H6z"/>
+      <path fill="#c7b7ff" d="M15 5h1v2h2v1h-3zM6 18h13v2H6z"/>
+      <path fill="#8662c8" d="M8 8h3v2H8zm0 4h9v1H8zm0 3h7v1H8z"/>
+    </>
+  )}
+  {name === 'disk' && (
+    <>
+      <path d="M2 2h16v2h2v2h2v16H2z"/>
+      <path fill="#a997ee" d="M4 4h13v2h2v2h1v12H4z"/>
+      <path d="M6 3h10v7H6zm0 10h12v8H6z"/>
+      <path fill="#fffef6" d="M8 4h4v4H8zm0 11h8v5H8z"/>
+    </>
+  )}
+  {name === 'pencil' && (
+    <>
+      <path d="M2 15h2v-2h2v-2h2V9h2V7h2V5h2V3h2V1h4v2h2v2h1v4h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2H9v1H2z"/>
+      <path fill="#ffd070" d="M5 16h1v-2h2v-2h2v-2h2V8h2v1h1v2h2v1h-2v2h-2v2h-2v2H9v1H7v-2H5z"/>
+      <path fill="#ff979f" d="M16 6h1V4h2v1h1v1h1v2h-2v1h-1V8h-2z"/>
+      <path fill="#fffef6" d="M4 18h2v2H4z"/>
+    </>
+  )}
+  {name === 'terminal' && (
+    <>
+      <path d="M1 4h22v16H1z"/>
+      <path fill="#9adbc4" d="M3 6h18v2H3zm2 4h2v1h2v1h2v2H9v1H7v1H5v-2h2v-2H5zm7 5h6v2h-6z"/>
+    </>
+  )}
+</svg>

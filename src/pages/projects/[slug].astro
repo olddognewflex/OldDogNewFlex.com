@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Container from '../../components/ui/Container.astro';
+import Contents from '../../components/writing/Contents.astro';
 import StatusPill from '../../components/projects/StatusPill.astro';
-import { ArrowLeft } from '@lucide/astro';
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import {
   getProjectSlug,
   getProjectUrl,
@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 type Props = { project: Project };
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 const [related, relatedWriting] = await Promise.all([
   getRelatedProjects(project),
   getRelatedWriting(project),
@@ -37,74 +37,57 @@ const [related, relatedWriting] = await Promise.all([
   title={`${project.data.name} | Old Dog, New Flex`}
   description={project.data.tagline}
 >
-  <article class="pt-12 pb-20">
-    <Container size="sm">
-      <a href="/projects" class="inline-flex items-center gap-1 text-text hover:text-blue mb-8">
-        <ArrowLeft size="16" aria-hidden="true" />
-        Back to Projects
-      </a>
-
-      <header class="mb-10">
-        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-3 mb-3">
-          <h1 class="text-4xl font-bold text-blue">{project.data.name}</h1>
-          <StatusPill status={project.data.status} />
-        </div>
-        <p class="text-xl text-text">{project.data.tagline}</p>
-
-        {project.data.tech && project.data.tech.length > 0 && (
-          <p class="mt-4 text-sm text-overlay2">{project.data.tech.join(' · ')}</p>
-        )}
-
-        {project.data.links && project.data.links.length > 0 && (
-          <div class="mt-6 flex flex-wrap gap-4">
-            {project.data.links.map((link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface0 border border-surface1 hover:border-mauve/50 text-text transition-colors text-sm"
-              >
-                {link.label} →
-              </a>
-            ))}
-          </div>
-        )}
-      </header>
-
-      <div class="prose prose-lg max-w-none prose-ul:list-disc prose-ol:list-decimal prose-li:my-1 prose-ul:pl-6 prose-ol:pl-6">
-        <Content />
+  <article class="reader">
+    <header class="detail-intro">
+      <div class="reader-top">
+        <a class="back" href="/projects"><ArrowLeft size={18} aria-hidden="true" /> All projects</a>
+        <StatusPill status={project.data.status} />
       </div>
-
-      {related.length > 0 && (
-        <p class="mt-12 pt-8 border-t border-surface1 text-subtext0">
-          <span class="text-overlay2">Related:</span>
-          {related.map((sibling, i) => (
-            <>
-              {i > 0 && <span class="text-overlay2"> · </span>}
-              <a href={getProjectUrl(sibling)} class="text-mauve hover:text-blue transition-colors">
-                {sibling.data.name}
-              </a>
-            </>
+      <h1 class="detail-title">{project.data.name}<span aria-hidden="true">.</span></h1>
+      <p class="lead">{project.data.tagline}</p>
+      {!!project.data.tech?.length && <p class="tech">{project.data.tech.join(' · ')}</p>}
+      {!!project.data.links?.length && (
+        <div class="link-group">
+          {project.data.links.map((link) => (
+            <a class="action" href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label.startsWith('github.com/') ? (
+                  <span><span class="host">github.com/</span>{link.label.slice('github.com/'.length)}</span>
+                ) : link.label}
+                <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
           ))}
-        </p>
+        </div>
       )}
-
-      {relatedWriting.length > 0 && (
-        <section class="mt-10 pt-8 border-t border-surface1">
-          <h2 class="text-sm font-bold uppercase tracking-wide text-subtext0 mb-4">
-            Related writing
-          </h2>
-          <ul class="space-y-3">
-            {relatedWriting.map(({ post, url }) => (
-              <li>
-                <a href={url} class="text-text hover:text-blue transition-colors">
-                  {post.data.title}
-                </a>
-              </li>
+    </header>
+    <div class="reading-grid">
+      <Contents {headings} />
+      <div>
+        <div class="prose"><Content /></div>
+        {related.length > 0 && (
+          <section class="related">
+            <h2 class="display">Related projects</h2>
+            {related.map((sibling) => (
+              <a class="text-link" href={getProjectUrl(sibling)}>
+                {sibling.data.name} <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
             ))}
-          </ul>
-        </section>
-      )}
-    </Container>
+          </section>
+        )}
+        {relatedWriting.length > 0 && (
+          <section class="related">
+            <h2 class="display">Related writing</h2>
+            {relatedWriting.map(({ post, url }) => (
+              <a class="text-link" href={url}>
+                {post.data.title} <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </section>
+        )}
+      </div>
+    </div>
   </article>
 </BaseLayout>
+
+<style>
+  @media (max-width: 390px) { .host { display: none; } }
+</style>

@@ -1,88 +1,62 @@
 ---
-import Image from './ui/Image.astro';
-
-export interface Props {
-  heroImage: string;
-  heroAlt: string;
-  /** Overlay line. Rendered inside the hero, not absolutely positioned against the page. */
-  tagline?: string;
-  align?: 'left' | 'right';
+interface Props {
+  title: string;
+  illustration?: 'computer' | 'typewriter' | 'phone' | 'clock' | 'map' | 'toolbox' | 'books' | 'pack';
+  portrait?: string;
+  alt?: string;
 }
 
-// src/components/PageHero.astro
-const { heroImage, heroAlt, tagline, align = 'left' } = Astro.props;
+const { title, illustration, portrait, alt = '' } = Astro.props;
+const image = illustration ? `/images/overdrive/${illustration}.webp` : portrait;
 ---
 
-<section class="hero relative w-full" aria-label={heroAlt}>
-  <Image 
-    src={heroImage}
-    alt={heroAlt}
-    class="hero-img"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
-  />
-
-  {tagline && (
-    <div class={`hero-tagline hidden md:flex ${align === 'right' ? 'justify-end' : 'justify-start'}`}>
-      <p class={`hero-tagline-text ${align === 'right' ? 'text-right' : 'text-left'}`}>
-        {tagline}
-      </p>
-    </div>
-  )}
+<section class:list={['page-hero', 'wrap', { illustrated: image, portrait }]}>
+  <h1>{title}<span aria-hidden="true">.</span></h1>
+  <div class="intro"><slot /></div>
+  {image && <img src={image} alt={alt} width={626} height={626} fetchpriority="high" />}
 </section>
 
 <style>
-  .hero {
-    aspect-ratio: 16 / 5;
-    overflow: hidden;
-  }
-
-  /* `:global` because the <img> is rendered by Image.astro and carries that
-     component's scope, not this one's.
-
-     The image must be taken out of flow for `aspect-ratio` to mean anything:
-     with an in-flow `h-full` image, the percentage height resolves against an
-     auto-height parent, collapses to auto, and the intrinsic image height wins.
-     That is why the hero was 783px tall on a 900px viewport instead of the
-     465px band it claimed to be. */
-  .hero :global(.hero-img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* The subject's face sits above centre in these renders. */
-    object-position: center 38%;
-    border-radius: 0;
-  }
-
-  /* A 16:5 letterbox on a phone is a 120px sliver, and cropping this hard loses
-     the subject entirely. Give it back some height on small screens. */
-  @media (max-width: 767px) {
-    .hero {
-      aspect-ratio: 3 / 2;
-    }
-  }
-
-  /* Was five copy-pasted `style="position:absolute; top:140px; left:30px"`
-     blocks, one per page, positioned against the document rather than the
-     image. Now it lives with the image it sits on. */
-  .hero-tagline {
-    position: absolute;
-    inset: 0;
+  .page-hero {
+    padding-block: clamp(48px, 6vw, 90px);
+    display: grid;
+    gap: 24px var(--gutter);
     align-items: center;
-    padding: 0 clamp(1.5rem, 5vw, 5rem);
-    pointer-events: none;
+    grid-template-columns: 1fr;
   }
-
-  .hero-tagline-text {
-    max-width: min(34ch, 45%);
-    margin: 0;
-    color: var(--color-blue);
-    font-weight: 800;
-    font-size: clamp(1.75rem, 3.4vw, 3rem);
-    line-height: 1.1;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
+  .illustrated {
+    grid-template-columns: minmax(0, 1fr) 35%;
+    padding-block: clamp(32px, 3vw, 54px);
+  }
+  h1 {
+    font: 400 clamp(4.5rem, 10.75vw, 10rem)/1.02 var(--display);
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    align-self: end;
+    margin-left: -.02em;
+  }
+  h1 span { color: var(--accent); }
+  .intro { align-self: start; max-width: 61ch; }
+  .intro :global(p) {
+    color: var(--muted);
+    font-size: clamp(1.125rem, 1.58vw, 1.4rem);
+    line-height: 1.48;
+    letter-spacing: -.018em;
+    text-wrap: pretty;
+  }
+  .intro :global(p + *) { margin-top: 20px; }
+  img {
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: center;
+    width: min(100%, 27vw, 390px);
+    height: auto;
+    mix-blend-mode: lighten;
+  }
+  .portrait img { width: min(100%, 430px); }
+  @media (max-width: 760px) {
+    .illustrated { grid-template-columns: 1fr 31%; gap: 16px 12px; }
+    h1 { align-self: center; font-size: clamp(2.65rem, 11.7vw, 5.25rem); }
+    img { width: 100%; grid-area: 1 / 2; }
+    .intro { grid-column: 1 / -1; }
   }
 </style>

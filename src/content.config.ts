@@ -1,5 +1,6 @@
 import { glob } from "astro/loaders";
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 
 const blogSchema = z.object({
 	title: z.string(),
@@ -30,7 +31,7 @@ const notesSchema = z.object({
 	updatedDate: z.coerce.date().optional(),
 	tags: z.array(z.string()).optional(),
 	// Optional outbound link, for a note that is mostly "look at this thing".
-	link: z.string().url().optional(),
+	link: z.url().optional(),
 	draft: z.boolean().optional(),
 });
 
@@ -58,7 +59,7 @@ const projectsSchema = z.object({
 	draft: z.boolean().optional(),
 });
 
-const collectionFor = (dir: string, schema: z.ZodTypeAny) =>
+const collectionFor = <Schema extends z.ZodType>(dir: string, schema: Schema) =>
 	defineCollection({
 		loader: glob({ base: `./src/content/${dir}`, pattern: "**/*.{md,mdx}" }),
 		schema,
