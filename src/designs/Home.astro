@@ -1,0 +1,133 @@
+---
+import { ArrowRight, Mail } from '@lucide/astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getHomeContent } from '../lib/home';
+import '../styles/global.css';
+import Amplifier from './Amplifier.astro';
+import anton from './assets/anton-latin-400-normal.woff2?url';
+import dmSans from './assets/dm-sans-latin-wght-normal.woff2?url';
+import jersey from './assets/jersey-10-latin-400-normal.woff2?url';
+import Overdrive from './Overdrive.astro';
+import PixelIcon from './PixelIcon.astro';
+import PixelPines from './PixelPines.astro';
+
+interface Props {
+  title: string;
+  alternatives: { id: string; title: string }[];
+}
+
+export function getStaticPaths() {
+  const designs = [
+    { id: 'amplifier', title: 'Amplifier' },
+    { id: 'overdrive', title: 'Overdrive' },
+    { id: 'pixel-pines', title: 'Pixel Pines' },
+  ];
+  return designs.map(({ id, title }) => ({
+    params: { concept: id },
+    props: { title, alternatives: designs.filter((design) => design.id !== id) },
+  }));
+}
+
+const { concept } = Astro.params;
+const { title, alternatives } = Astro.props;
+const pixel = concept === 'pixel-pines';
+const Homepage = pixel ? PixelPines : concept === 'overdrive' ? Overdrive : Amplifier;
+const home = await getHomeContent();
+---
+
+<!doctype html>
+<html lang="en" class={concept} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | Old Dog, New Flex</title>
+    <link rel="icon" href="/overdrive.svg" />
+    <link rel="preload" href={pixel ? jersey : anton} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSans} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    {pixel ? (
+      <Header preview>
+        <Fragment slot="brand"><PixelIcon name="dog" size={42} />Old Dog, New Flex</Fragment>
+        <Fragment slot="contact"><Mail size={17} aria-hidden="true" /> Contact</Fragment>
+      </Header>
+    ) : <Header preview />}
+    <main id="main-content">
+      <Homepage {...home} />
+    </main>
+    <Footer>
+      <nav aria-label="Compare homepages" class="site-links compare">
+        <a href="/">Current homepage</a>
+        {alternatives.map((design) => (
+          <a href={`/designs/${design.id}/`}>
+            Preview {design.title} <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+    </Footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: 'Jersey 10';
+    src: url('./assets/jersey-10-latin-400-normal.woff2') format('woff2');
+    font-display: swap;
+  }
+  .amplifier { --ink: #f9f5e9; --accent: #ff652b; --width: 1180px; }
+  .pixel-pines {
+    color-scheme: light;
+    --paper: #f2f0ff;
+    --panel: #fffcf6;
+    --ink: #281943;
+    --accent: #6135c0;
+    --muted: #55476d;
+    --line: #cdc4e4;
+    --display: 'Jersey 10', 'Condensed fallback', sans-serif;
+    --width: 1160px;
+    --edge: 2px solid var(--ink);
+    --shadow: 4px 4px 0 var(--ink);
+    background-image: radial-gradient(#d8d1f1 0.9px, transparent 1px);
+    background-size: 13px 13px;
+  }
+  .pixel-pines body { background: transparent; }
+  .amplifier .masthead, .pixel-pines .masthead { border: none; }
+  .amplifier nav [aria-current] { text-decoration: none; }
+  .amplifier nav [aria-current]:hover { text-decoration: underline; }
+  .amplifier nav [aria-current]::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .pixel-pines header { background: var(--panel); border-bottom: var(--edge); }
+  .pixel-pines .masthead { min-height: 78px; }
+  .pixel-pines nav [aria-current] { text-decoration: underline 3px; }
+  .pixel-pines nav [aria-current]:hover { color: var(--ink); }
+  .pixel-pines .contact {
+    border: var(--edge);
+    background: #e2dcff;
+    box-shadow: 3px 3px 0 var(--ink);
+    border-radius: 5px;
+  }
+  .pixel-pines .contact:hover { color: var(--ink); background: #cfbffe; }
+  .compare { margin: 0; font-size: .9375rem; border-top: 1px solid var(--line); color: var(--muted); padding-block: 8px; flex-wrap: wrap; }
+  .compare a:first-child { margin-right: auto; }
+  @media (min-width: 1001px) {
+    .amplifier .wrap, .pixel-pines .wrap { width: min(86%, var(--width)); }
+  }
+  @media (max-width: 1000px) {
+    .pixel-pines .brand { font-size: 1.65rem; gap: 7px; }
+  }
+  @media (max-width: 610px) {
+    .compare { flex-direction: column; gap: 8px; }
+    .compare a:first-child { margin-right: 0; }
+  }
+  @media (max-width: 380px) {
+    .pixel-pines .brand { font-size: 1.4rem; }
+    .pixel-pines .brand svg { width: 32px; }
+  }
+</style>

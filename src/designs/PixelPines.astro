@@ -1,0 +1,244 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import type { getRecentWriting } from '../lib/blog';
+import { getProjectUrl, type Project } from '../lib/projects';
+import PixelIcon from './PixelIcon.astro';
+import scenery from './assets/pixel-pines.webp';
+
+interface Props {
+  projects: Project[];
+  writing: Awaited<ReturnType<typeof getRecentWriting>>;
+}
+
+const { projects, writing } = Astro.props;
+---
+
+<section class="hero">
+  <img
+    src={scenery.src} width={scenery.width} height={scenery.height}
+    alt="A pixel-art programmer in headphones coding in the mountains with a golden retriever asleep at his side."
+    fetchpriority="high"
+  />
+  <div class="wrap">
+    <h1>Hey, I’m<br /><span>Raymond.</span></h1>
+    <p>I’ve been building software for nearly 30 years. Here’s what I’m working on and what I’m still figuring out.</p>
+    <div class="actions">
+      <a href="#writing">Read my writing <ArrowRight size={19} stroke-width={2.5} aria-hidden="true" /></a>
+      <a href="#projects"><PixelIcon name="folder" size={22} /> Projects</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap desktop">
+  <details id="writing" open>
+    <summary>
+      <h2><PixelIcon name="pencil" size={28} /> Recent writing</h2>
+    </summary>
+    {writing.slice(0, 3).map(({ title, date, url, label }) => (
+      <a class="entry" href={url}>
+        <PixelIcon name="page" />
+        <div>
+          <p><FormattedDate date={date} /><span> · </span>{label}</p>
+          <h3>{title}</h3>
+        </div>
+        <ArrowUpRight size={20} aria-hidden="true" />
+      </a>
+    ))}
+    <a class="more" href="/writing">All writing <ArrowRight size={18} aria-hidden="true" /></a>
+  </details>
+  <details id="projects" open>
+    <summary>
+      <h2><PixelIcon name="folder" size={30} /> Projects</h2>
+    </summary>
+    {projects.map((project) => (
+      <a class="entry" href={getProjectUrl(project)}>
+        <PixelIcon name={project.data.name === 'Qi' ? 'terminal' : project.data.name === 'TKT' ? 'folder' : 'disk'} />
+        <div>
+          <h3>{project.data.name}</h3>
+          <p>{project.data.tagline}</p>
+        </div>
+        <ArrowUpRight size={20} aria-hidden="true" />
+      </a>
+    ))}
+    <a class="more" href="/projects">All projects <ArrowRight size={18} aria-hidden="true" /></a>
+  </details>
+</div>
+
+<script>
+  // An in-page shortcut should always reveal the contents, even after minimizing.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#writing"], a[href="#projects"]')) {
+    link.addEventListener('click', () => {
+      const target = document.querySelector(link.hash);
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    background: #dcd6ff;
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    min-height: min(40vw, 800px);
+    align-items: center;
+    border-bottom: var(--edge);
+  }
+  .hero img {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    image-rendering: pixelated;
+  }
+  .hero .wrap { padding: 40px 0 7vw; }
+  h1 {
+    font: 400 clamp(5rem, 9vw, 8.6rem)/.77 var(--display);
+    letter-spacing: -.018em;
+    margin-left: -.018em;
+  }
+  h1 span { color: var(--accent); text-shadow: 3px 4px 0 var(--panel); }
+  .hero p {
+    font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+    line-height: 1.5;
+    max-width: min(37vw, 40ch);
+    letter-spacing: -.015em;
+    margin-top: 22px;
+    text-wrap: pretty;
+  }
+  .actions, .actions a, summary, h2, .more { display: flex; align-items: center; }
+  .actions { gap: 18px; margin-top: 26px; flex-wrap: wrap; }
+  .actions a {
+    min-height: 49px;
+    gap: 10px;
+    padding: 8px 20px;
+    border: var(--edge);
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    background: var(--panel);
+    font-size: 1rem;
+    font-weight: 750;
+  }
+  .actions a:first-child { background: var(--accent); color: white; }
+  .actions a:hover { background: #ffdf9d; }
+  .actions a:first-child:hover { background: var(--ink); }
+  .actions a:active { box-shadow: 1px 1px 0 var(--ink); transform: translate(3px, 3px); }
+  .desktop {
+    margin-top: clamp(32px, 4vw, 62px);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(24px, 2.8vw, 42px);
+    align-items: start;
+  }
+  details {
+    background: var(--panel);
+    border: var(--edge);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+  }
+  summary {
+    min-height: 58px;
+    padding: 8px 16px 8px 20px;
+    justify-content: space-between;
+    cursor: pointer;
+    background: #c5b6ff;
+    border-radius: 6px;
+    list-style-type: none;
+  }
+  details[open] summary { border-radius: 6px 6px 0 0; }
+  summary + .entry { border-top: var(--edge); }
+  summary::-webkit-details-marker { display: none; }
+  #projects summary { background: #ffd197; }
+  summary::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border: var(--edge);
+    border-radius: 3px;
+    background: linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat,
+                linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat var(--panel);
+  }
+  details[open] summary::after { background-size: 12px 2px, 0 0; }
+  summary:hover::after { background-color: #ece7ff; }
+  h2 { gap: 12px; font: 400 2.125rem/1 var(--display); }
+  .entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 22px;
+    min-height: 110px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .entry:hover, .entry:focus-visible, .more:hover { background-color: var(--paper); }
+  .entry:hover h3, .entry:hover :global(svg:last-child) { color: var(--accent); }
+  .entry:focus-visible, .more:focus-visible { outline-offset: -4px; }
+  .entry h3, .entry p { text-wrap: balance; }
+  h3 { font-size: 1.25rem; line-height: 1.28; letter-spacing: -.025em; }
+  .entry p { color: var(--muted); font-size: 1rem; line-height: 1.4; margin-top: 4px; }
+  #writing .entry p { font-size: .9375rem; font-weight: 600; margin: 0 0 5px; }
+  .entry p span { margin: 0 .25em; }
+  .more {
+    justify-content: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 750;
+    padding: 16px;
+    border-radius: 0 0 6px 6px;
+  }
+  @media (min-width: 1700px) {
+    .hero .wrap { padding-bottom: 120px; }
+    .hero img { object-fit: cover; object-position: center bottom; }
+  }
+  @media (max-width: 1180px) {
+    .hero .wrap { padding: 28px 0 10vw; }
+    .hero p { max-width: 42vw; }
+  }
+  @media (max-width: 950px) {
+    .entry { padding: 16px 14px; gap: 10px; }
+    .actions { gap: 14px; }
+    .actions a { padding-inline: 14px; }
+  }
+  @media (max-width: 800px) {
+    .hero { display: flex; flex-direction: column-reverse; }
+    .hero .wrap { padding: 32px 0 0; }
+    .hero p { max-width: 43ch; margin-top: 16px; }
+    h1 { font-size: min(17vw, 96px); }
+    h1 br { display: none; }
+    h1 span::before { content: ' '; }
+    .hero img {
+      position: relative;
+      height: auto;
+      margin-top: -6vw;
+      mask-image: linear-gradient(transparent, black 12%);
+    }
+    .desktop { grid-template-columns: 1fr; gap: 32px; }
+    .actions { margin-top: 20px; }
+    .entry p { font-size: 1.0625rem; }
+  }
+  @media (max-width: 600px) {
+    .hero img { height: 69vw; object-fit: cover; object-position: right bottom; margin-top: 12px; }
+    .hero .wrap { padding-top: 26px; }
+    h1 { font-size: 21vw; }
+    h1 br { display: block; }
+    h1 span::before { content: none; }
+    .hero p { font-size: 1.0625rem; }
+    .actions a { padding-inline: 13px; font-size: .9375rem; gap: 8px; }
+    .entry { min-height: 0; padding-block: 20px; }
+    .entry :global(svg:first-child) { width: 26px; }
+    summary { padding-left: 14px; }
+    h2 { font-size: 1.875rem; }
+  }
+  @media (max-width: 365px) {
+    .actions { gap: 10px; }
+    .actions a { padding-inline: 9px; gap: 5px; }
+    .actions a:first-child :global(svg) { display: none; }
+    .entry { grid-template-columns: 1fr auto; }
+    .entry :global(svg:first-child) { display: none; }
+  }
+</style>
